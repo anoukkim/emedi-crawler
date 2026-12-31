@@ -732,7 +732,8 @@ class MergeWorker(QObject):
             self.log.emit("▶  파일 로딩 중", "section")
             self.progress.emit(10)
 
-            df = pd.read_excel(self.crawl_file, engine="openpyxl")
+            # 문자로 읽어야 UDI 코드·모델명 앞자리 0이 지워지지 않는다
+            df = pd.read_excel(self.crawl_file, engine="openpyxl", dtype=str)
             self.log.emit(f"  크롤링 파일: {len(df)}행", "ok")
             if "품목허가번호" not in df.columns:
                 raise Exception("크롤링 파일에 '품목허가번호' 열이 없습니다. 파일 1을 확인하세요.")
